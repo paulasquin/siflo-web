@@ -4,7 +4,7 @@
 :root {
   --bg1: #fdf8f3; --bg2: #f8dcc4; --card: #fff; --on: #1f1b16; --var: #6f6258; --pri: #b84a00; --cont: #ffdbc7; --line: #ead9cb;
   --soft: #f0e4da; --ok: #2e7d32; --err: #b3261e; --sos: #c62828; --bar: #fff1d6; --bar-on: #5c3b00; --bar-line: #f1d7a6;
-  --me: #ffdbc7; --sel: #ffeadb; --tick: #1a73e8; --shade: rgba(40, 28, 20, .5); --on-pri: #fff;
+  --me: #ffdbc7; --sel: #ffeadb; --tick: #1a73e8; --shade: rgba(40, 28, 20, .5); --on-pri: #fff; --au: #7b2fa3;
   --display: "Unbounded", "Inter", system-ui, sans-serif;
   --body: "Inter", system-ui, -apple-system, sans-serif;
   --mono: ui-monospace, Menlo, Consolas, monospace;
@@ -14,7 +14,7 @@
   :root {
     --bg1: #1a1410; --bg2: #120e0b; --card: #2a221c; --on: #f2e6dc; --var: #bfae9f; --pri: #ffb68a; --cont: #5a2a0e; --line: #3d332b;
     --soft: #362d26; --ok: #7bd77f; --err: #ffb4ab; --sos: #c62828; --bar: #3a2c12; --bar-on: #f0c36a; --bar-line: #5a4520;
-    --me: #5a2a0e; --sel: #3a2418; --tick: #8ab4f8; --shade: rgba(0, 0, 0, .6); --on-pri: #3a1a05;
+    --me: #5a2a0e; --sel: #3a2418; --tick: #8ab4f8; --shade: rgba(0, 0, 0, .6); --on-pri: #3a1a05; --au: #d9a9f2;
   }
 }
 
@@ -104,9 +104,7 @@ p { margin: 0; }
 .wh .nm { font-weight: 600; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .wh .sm { font-size: 12px; color: var(--var); }
 .wh .back { display: none; }
-.lo { display: inline-flex; gap: 6px; align-items: center; border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; font-size: 13px; }
-.lo .ic { width: 18px; height: 18px; }
-.lo.narrow { display: none; margin-left: auto; font-family: var(--body); }
+.brand .ibtn { margin-left: auto; color: var(--on); }
 .ibtn { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); flex: none; }
 .ibtn .ic { width: 18px; height: 18px; }
 .ibtn.on { background: var(--cont); border-color: var(--pri); color: var(--pri); }
@@ -131,8 +129,8 @@ p { margin: 0; }
 .bub { align-self: flex-start; max-width: min(68%, 520px); background: var(--card); border-radius: 16px; padding: 7px 11px; box-shadow: 0 1px 2px rgba(0, 0, 0, .08); position: relative; }
 .bub.me { align-self: flex-end; background: var(--me); }
 .bub.pend { opacity: .75; }
-.bub.pend .tm { color: #8a5300; }
-.bub .au { font-size: 12px; font-weight: 700; color: #7b2fa3; }
+.bub.pend .tm { color: var(--bar-on); }
+.bub .au { font-size: 12px; font-weight: 700; color: var(--au); }
 .bub .tx { white-space: pre-wrap; overflow-wrap: anywhere; }
 .bub .tx.signal { font-weight: 700; }
 .bub .tx.gone { font-style: italic; color: var(--var); }
@@ -180,7 +178,7 @@ p { margin: 0; }
 .ctx.att img { width: 44px; height: 44px; object-fit: cover; border-radius: 8px; }
 .ctx.att > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .readonly { text-align: center; color: var(--var); font-size: 13px; padding: 8px; }
-.over { position: absolute; inset: 0; background: var(--shade); display: flex; align-items: center; justify-content: center; z-index: 5; padding: 16px; }
+.over { position: fixed; inset: 0; background: var(--shade); display: flex; align-items: center; justify-content: center; z-index: 5; padding: 16px; }
 .over[hidden] { display: none; }
 .lightbox { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; cursor: zoom-out; padding: 16px; }
 .lightbox img { max-width: 100%; max-height: 100%; border-radius: 8px; }
@@ -193,8 +191,6 @@ p { margin: 0; }
   .shell.has-open .wl { display: none; }
   .shell.has-open .wr { display: flex; }
   .wh .back { display: inline-flex; }
-  .lo span { display: none; }
-  .lo.narrow { display: inline-flex; }
   .bub { max-width: 85%; }
   .acts { top: -14px; right: 6px; }
   .bub:not(.me) .acts { left: 6px; }
@@ -243,7 +239,8 @@ video.scan { width: 100%; border-radius: 14px; background: #000; aspect-ratio: 4
 .wcard.sheet .wc > .ic { width: 22px; height: 22px; margin: 0 8px; flex: none; }
 
 /* Lot C, page only (W29) */
-button.quote { width: 100%; text-align: left; font-size: 12.5px; cursor: pointer; align-items: flex-start; }
+/* Stretched, not left-aligned: a line of the quote is then as wide as the bubble and cuts with an ellipsis inside it. */
+button.quote { width: 100%; text-align: left; font-size: 12.5px; cursor: pointer; align-items: stretch; overflow: hidden; }
 button.quote:hover { background: color-mix(in srgb, var(--pri) 14%, transparent); }
 .down { position: absolute; right: 18px; bottom: 76px; z-index: 4; width: 40px; height: 40px; border-radius: 50%; background: var(--card); border: 1px solid var(--line); box-shadow: 0 2px 10px rgba(0, 0, 0, .12); display: flex; align-items: center; justify-content: center; }
 .down[hidden] { display: none; }
@@ -271,3 +268,23 @@ button.quote:hover { background: color-mix(in srgb, var(--pri) 14%, transparent)
 .irow { display: flex; justify-content: space-between; gap: 12px; padding: 4px 2px; font-size: 14px; }
 .irow .tm { color: var(--var); font-size: 12px; }
 a.ibtn { color: inherit; text-decoration: none; }
+
+/* Web polish (W31-W38) */
+.mrow { display: contents; }
+.sk { height: 32px; border-radius: 16px; background: var(--card); opacity: .55; align-self: flex-start; flex: none; }
+.sk.me { align-self: flex-end; background: var(--me); }
+.tk { display: inline-flex; }
+.lnk { color: var(--pri); font-weight: 600; text-decoration: underline; padding: 0; font-size: inherit; }
+.brow { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.ph.busy { opacity: .6; cursor: progress; }
+div.voice { display: flex; gap: 6px; align-items: center; font-size: 12.5px; }
+.kebab { display: none; position: absolute; top: 4px; right: 100%; margin-right: 4px; width: 26px; height: 26px; border-radius: 50%; align-items: center; justify-content: center; background: var(--card); border: 1px solid var(--line); }
+.kebab .ic { width: 16px; height: 16px; }
+.bub:not(.me) .kebab { right: auto; left: 100%; margin-left: 4px; }
+@media (hover: none) {
+  .kebab { display: inline-flex; }
+  .acts { top: -14px; right: 6px; }
+  .bub:not(.me) .acts { left: 6px; }
+  .bub:hover .acts, .bub:focus-within .acts { display: none; }
+  .bub.open .acts { display: flex; }
+}
