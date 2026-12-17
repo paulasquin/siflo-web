@@ -1,13 +1,13 @@
 siflo-web 1.0.0
-commit df8d0dc649b5ffa7928cf5c395922e8248eb1bd3
+commit 9394c46b844c116c95f13efa48caad3aa4151d39
 pipe https://siflo--siflo-pipe-web.modal.run
-pipe-issued 1795114225
+pipe-issued 1797453464
 pipes-issued 1796316551
 relays https://ovh-gra.relay.siflo.app,https://siflo--siflo-relay-eu-west-web.eu-west.modal.direct,https://siflo--siflo-relay-web.modal.run,https://guardia--siflo-relay-web.us-east.modal.run
 780417a7f12fcb1562cea08c36dcb7e078e7d2ba47e2241961b74c6a9e4cd83b  CNAME
 239184e13b2cb456212bf840d8c271ee88648d97f922610d33a8cd82f7d2ff2e  LICENSES.txt
 ad0614019a73d87a86f5ffc63a92dbed801d27ac80cc9d296de8cac58f005cce  app.css
-e1b79563584e5363f60bcbbbce0b69e9bfadab40d63138f5f2c1e0f04922121c  app.js
+7a78dc8b03cfaba488b12ba40ac0d0915875d4772a61aa3fdbf6d92f2396fc89  app.js
 a18f53c28d4a424f1619f1255bebe153f660c54d7fa019fe8f024a0a5fb6e2b3  favicon.svg
 c940764593d0fe5d596be327ca7558855e018039fb78509aa21921fd3644c3e4  fonts/inter-latin.woff2
 d7f07f8a308ce0a7287d79a65a85cfbc0f4741ef426bf1a3902d24392cc71723  fonts/unbounded-latin.woff2
@@ -15,6 +15,6 @@ cfa0a6d241f74ab63cc485908ccc062c2bbc14467763645dca29838be8109eb9  icons/apple-to
 cc642f3d55cc26bd35290d06f55d89126412c44d78914cc35e6b6ca85d516f04  icons/icon-192.png
 12c8c2d3e556c6854372cb00ed1ecdae01ca0ec63820848f0dba4e41d73d18fd  icons/icon-512.png
 bb565f59e1d7a99d379f68074a3be2453d36a7754ef88789488db7ddb6dd11e7  icons/icon-maskable-512.png
-0269e19c7728eaab710175d523ee47d31591090b326ab2cb93f884f1815ea3e6  index.html
+9cc584ff4e321ec0eae443a3df47aaeb7bd6f1c5c98c1761f71ca2bfc2a84b0e  index.html
 8bec6dc19fc994e1e1960c04bd9fce9d7d53d5ea07c63fb7c094630762e12f49  jsqr.js
 288122ad5e542ade0c8ae8971b81724deed71c0300b89d957410a9ecbf458a7f  manifest.webmanifest
